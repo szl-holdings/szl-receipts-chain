@@ -12,12 +12,12 @@ docker build -t szl-receipts-chain . && docker run -p 7860:7860 szl-receipts-cha
 ## Alignment facts
 
 - Text files mirrored from the Space tree: 11
-- Skipped (binary or >256KB): Dockerfile. Binaries remain on the Space; nothing was fabricated to fill them.
+- Skipped: none at the top level. (An earlier manifest claimed a Dockerfile skip; in fact a 15-byte Dockerfile IS present in this tree. The manifest was wrong, not the tree.)
 - Alignment receipt: SZLHOLDINGS/wave-logs mesh/2026-12-08/ouroboros/github-wiring-lap/
 
 ## Original backing README (verbatim, preserved)
 
-> [object Object]
+> NOTE (2026-12-08, OUROBOROS audit fix): the original backing README was lost to a serialization error during the 2026-12-08 wiring lap. Nothing has been fabricated to replace it; the Space card below preserves the Space README content verbatim.
 
 ## Space card (from the Space README)
 
