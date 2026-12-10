@@ -1,26 +1,3 @@
-# szl-receipts-chain (GitHub backing repo: WIRED)
-
-Operational GitHub-side source mirror of the Hugging Face Space [SZLHOLDINGS/szl-receipts-chain](https://huggingface.co/spaces/SZLHOLDINGS/szl-receipts-chain), wired by the estate wiring lap on 2026-12-08. This repo carries the Space frontend, backend and Dockerfile so the app builds and runs from GitHub, aligned with the live Space.
-
-## Run it
-
-- ```bash
-docker build -t szl-receipts-chain . && docker run -p 7860:7860 szl-receipts-chain
-```
-- Live instance: https://huggingface.co/spaces/SZLHOLDINGS/szl-receipts-chain
-
-## Alignment facts
-
-- Text files mirrored from the Space tree: 11
-- Skipped: none at the top level. (An earlier manifest claimed a Dockerfile skip; in fact a 15-byte Dockerfile IS present in this tree. The manifest was wrong, not the tree.)
-- Alignment receipt: SZLHOLDINGS/wave-logs mesh/2026-12-08/ouroboros/github-wiring-lap/
-
-## Original backing README (verbatim, preserved)
-
-> NOTE (2026-12-08, OUROBOROS audit fix): the original backing README was lost to a serialization error during the 2026-12-08 wiring lap. Nothing has been fabricated to replace it; the Space card below preserves the Space README content verbatim.
-
-## Space card (from the Space README)
-
 ---
 title: The Receipts Chain
 sdk: docker
