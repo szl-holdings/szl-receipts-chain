@@ -1,67 +1,67 @@
 {
- "source": "SZLHOLDINGS/szl-receipts-chain",
- "schema": "space-lock/v1",
- "revision": "ed905c99b69ecd35a83005e8b67559deb761f001",
- "files": {
-  "Dockerfile": {
-   "bytes": 144,
-   "sha256": "0c994e688bcd07fcf875d54f00258a4d8afe4c902b801640abcb8654ea8c16c8"
-  },
-  "README.md": {
-   "bytes": 3077,
-   "sha256": "5fe9c35ca1f64c195244f926200da79dc60c0f5bf774f442ba961ae0b92ef07c"
-  },
-  "assets/holo_stats_3d.svg": {
-   "bytes": 6086,
-   "sha256": "1e06d04478a2933da7405a6ef9a84cfc11ec5ffe6352e2ae16368844b0ea9171"
-  },
-  "assets/szl-card/mesh-receipts.svg": {
-   "bytes": 6007,
-   "sha256": "e2ec8f99d35ccdaa3a2a7d2efc1551f186e53012ff84b56dbc994b36fef659db"
-  },
-  "assets/szl-card/org-context.svg": {
-   "bytes": 1744,
-   "sha256": "cd7090a350bed6168133489b1f97e4968c0320d8961fec08e7d9950bfd6ea23f"
-  },
-  "holo/banner.svg": {
-   "bytes": 2009,
-   "sha256": "e7047ef328bdfe1e792b4d387bb3e516f38d98b2ffc46c1f8247f7a21a9f7b7f"
-  },
-  "holo/chain.svg": {
-   "bytes": 2256,
-   "sha256": "4ee2673eff160658591e56c562cf10a86a12dad89dbaa988ed2e05fd9beda5eb"
-  },
-  "holo/holo-manifest-v1-1.json": {
-   "bytes": 483,
-   "sha256": "5637c9f6e16d88dbf4cf38bfc94565f88a3c6c75b8339c755dca3958747fb97d"
-  },
-  "holo/holo-manifest-v1-1.json.sig": {
-   "bytes": 294,
-   "sha256": "4a410e9227f942b1041ac14843fc61116be5f239ef3a59042b12372e494dae5f"
-  },
-  "holo/metrics.svg": {
-   "bytes": 3972,
-   "sha256": "470e654283f99346a004b7d32014f5fae654d90674c2cacdc40044554cff80e0"
-  },
-  "holo/receipt-chain-3d-v1-1.svg": {
-   "bytes": 2065,
-   "sha256": "cd31dd76de14d4450a928a0df4378a5c3c091146c548349e6d80a8c6a2681f0b"
-  },
-  "index.html": {
-   "bytes": 9860,
-   "sha256": "797c7780b003c443e02faaa7da749018af8d2ec727821d1ca68814e6fc7c4ce8"
-  },
-  "style.css": {
-   "bytes": 388,
-   "sha256": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
-  },
-  "szl-holo-v2.css": {
-   "bytes": 34470,
-   "sha256": "742352cb9e4cd3c4cb2eb4c5d29d27fd2794dcff9e99d53f05e9533e90934d2b"
-  },
-  "szl-holo-v2.js": {
-   "bytes": 25995,
-   "sha256": "66901c6f5ae78c310d948843b337dbc29bcec42e223c25bac2c1c7520cc21794"
+  "source": "SZLHOLDINGS/szl-receipts-chain",
+  "schema": "space-lock/v1",
+  "revision": "ed905c99b69ecd35a83005e8b67559deb761f001",
+  "files": {
+    "Dockerfile": {
+      "bytes": 144,
+      "sha256": "0c994e688bcd07fcf875d54f00258a4d8afe4c902b801640abcb8654ea8c16c8"
+    },
+    "README.md": {
+      "bytes": 3077,
+      "sha256": "5fe9c35ca1f64c195244f926200da79dc60c0f5bf774f442ba961ae0b92ef07c"
+    },
+    "assets/holo_stats_3d.svg": {
+      "bytes": 6086,
+      "sha256": "1e06d04478a2933da7405a6ef9a84cfc11ec5ffe6352e2ae16368844b0ea9171"
+    },
+    "assets/szl-card/mesh-receipts.svg": {
+      "bytes": 6007,
+      "sha256": "e2ec8f99d35ccdaa3a2a7d2efc1551f186e53012ff84b56dbc994b36fef659db"
+    },
+    "assets/szl-card/org-context.svg": {
+      "bytes": 1744,
+      "sha256": "cd7090a350bed6168133489b1f97e4968c0320d8961fec08e7d9950bfd6ea23f"
+    },
+    "holo/banner.svg": {
+      "bytes": 2009,
+      "sha256": "e7047ef328bdfe1e792b4d387bb3e516f38d98b2ffc46c1f8247f7a21a9f7b7f"
+    },
+    "holo/chain.svg": {
+      "bytes": 2256,
+      "sha256": "4ee2673eff160658591e56c562cf10a86a12dad89dbaa988ed2e05fd9beda5eb"
+    },
+    "holo/holo-manifest-v1-1.json": {
+      "bytes": 483,
+      "sha256": "5637c9f6e16d88dbf4cf38bfc94565f88a3c6c75b8339c755dca3958747fb97d"
+    },
+    "holo/holo-manifest-v1-1.json.sig": {
+      "bytes": 294,
+      "sha256": "4a410e9227f942b1041ac14843fc61116be5f239ef3a59042b12372e494dae5f"
+    },
+    "holo/metrics.svg": {
+      "bytes": 3972,
+      "sha256": "470e654283f99346a004b7d32014f5fae654d90674c2cacdc40044554cff80e0"
+    },
+    "holo/receipt-chain-3d-v1-1.svg": {
+      "bytes": 2065,
+      "sha256": "cd31dd76de14d4450a928a0df4378a5c3c091146c548349e6d80a8c6a2681f0b"
+    },
+    "index.html": {
+      "bytes": 9880,
+      "sha256": "8c26e9fdc47047d947f422a71488ba1c5e6014851e9f9e7da9c558132ebd511a"
+    },
+    "style.css": {
+      "bytes": 388,
+      "sha256": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4"
+    },
+    "szl-holo-v2.css": {
+      "bytes": 34470,
+      "sha256": "742352cb9e4cd3c4cb2eb4c5d29d27fd2794dcff9e99d53f05e9533e90934d2b"
+    },
+    "szl-holo-v2.js": {
+      "bytes": 25995,
+      "sha256": "66901c6f5ae78c310d948843b337dbc29bcec42e223c25bac2c1c7520cc21794"
+    }
   }
- }
 }
