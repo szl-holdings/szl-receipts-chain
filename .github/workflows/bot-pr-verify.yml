@@ -1,0 +1,105 @@
+# Verifies the open bot-authored PR (author: stephenlutar2-hash).
+#
+# Root cause this addresses: bot PRs in this repository have historically
+# reported zero check runs (the LAP154V "bot-PR CI never-runs" seam; pattern
+# ported from szl-lake#128 sync-pr-verify per owner GO lap115web). This gate
+# runs the SAME blocking command as source-parity.yml
+# (python3 -I -B tools/check_mirror.py) against the pinned head of the
+# lowest-numbered open bot PR and publishes a real check run plus a PASS/FAIL
+# verdict comment into that PR. No secret is introduced. Fail-closed: a gate
+# failure fails this workflow run (visible red in Actions) AND posts a FAIL
+# comment; no verdict is manufactured.
+#
+# Honest scope: this is the source-parity blocking gate only. It is not
+# gitleaks, trivy, sbom, or release-sign, and no equivalence with those is
+# claimed. If more than one bot PR is open, the lowest-numbered PR is
+# verified this run and the remainder are named for later runs.
+name: bot-pr-verify
+on:
+  schedule: [{ cron: "37 */6 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Find the open bot PR and pin its head SHA
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PR_JSON="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --author stephenlutar2-hash --json number,headRefOid --limit 20)"
+          COUNT="$(printf '%s' "$PR_JSON" | jq 'length')"
+          if [ "$COUNT" -eq 0 ]; then
+            echo "::notice::No open bot PR by stephenlutar2-hash; nothing to verify."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            FIRST="$(printf '%s' "$PR_JSON" | jq -c 'sort_by(.number) | .[0]')"
+            PR="$(printf '%s' "$FIRST" | jq -r '.number')"
+            SHA="$(printf '%s' "$FIRST" | jq -r '.headRefOid')"
+            if [ -z "$PR" ] || [ "$PR" = "null" ] || [ -z "$SHA" ] || [ "$SHA" = "null" ]; then
+              echo "::error::The open bot PR did not yield a usable number and head SHA."
+              exit 1
+            fi
+            if [ "$COUNT" -gt 1 ]; then
+              echo "::notice::$COUNT open bot PRs; verifying #$PR this run, remainder on later runs."
+            fi
+            echo "Bot PR #$PR found; verifying pinned head $SHA."
+            {
+              echo "number=$PR"
+              echo "sha=$SHA"
+              echo "skip=false"
+            } >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.find.outputs.skip != 'true'
+        with:
+          ref: ${{ steps.find.outputs.sha }}
+          persist-credentials: false
+      - name: Source parity gate (blocking)
+        id: parity_gate
+        if: steps.find.outputs.skip != 'true'
+        continue-on-error: true
+        run: python3 -I -B tools/check_mirror.py
+      - name: Publish bot-pr-gate / source-parity check run
+        if: ${{ !cancelled() && steps.find.outputs.skip != 'true' && (steps.parity_gate.outcome == 'success' || steps.parity_gate.outcome == 'failure') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ steps.find.outputs.sha }}
+          CONCLUSION: ${{ steps.parity_gate.outcome }}
+          CHECK_NAME: bot-pr-gate / source-parity
+        run: |
+          set -euo pipefail
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          COMPLETED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          SUMMARY="Actual outcome of the blocking command 'python3 -I -B tools/check_mirror.py' on $HEAD_SHA (ubuntu-24.04 python3): $CONCLUSION. Workflow run: $RUN_URL. This is the source-parity gate only, not gitleaks, trivy, sbom, release-sign, or any matrix."
+          gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" -f head_sha="$HEAD_SHA" -f name="$CHECK_NAME" -f status=completed -f conclusion="$CONCLUSION" -f completed_at="$COMPLETED_AT" -f details_url="$RUN_URL" -f "output[title]=$CHECK_NAME: $CONCLUSION" -f "output[summary]=$SUMMARY"
+      - name: Enforce blocking gate outcome
+        if: ${{ !cancelled() && steps.find.outputs.skip != 'true' }}
+        env:
+          PARITY_OUTCOME: ${{ steps.parity_gate.outcome }}
+        run: |
+          set -euo pipefail
+          if [ "$PARITY_OUTCOME" != "success" ]; then
+            echo "::error::Blocking source-parity gate did not succeed (parity=$PARITY_OUTCOME); refusing PASS."
+            exit 1
+          fi
+      - name: Post PASS verdict
+        if: success() && steps.find.outputs.skip != 'true' && steps.parity_gate.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh pr comment "${{ steps.find.outputs.number }}" --body "bot-pr-verify PASS at $(date -u +%FT%TZ): source-parity gate 'python3 -I -B tools/check_mirror.py' green on pinned head ${{ steps.find.outputs.sha }}. Real check run 'bot-pr-gate / source-parity' was published from the actual gate outcome. Scope: source-parity gate only; no gitleaks/trivy/sbom or matrix equivalence is claimed. Workflow run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+      - name: Post FAIL verdict
+        if: failure() && steps.find.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment "${{ steps.find.outputs.number }}" --body "bot-pr-verify FAIL at $(date -u +%FT%TZ): setup, the blocking source-parity gate, or required check-run publication did not complete successfully on the bot PR head. Skipped gates have no check run; no gitleaks/trivy/sbom or matrix result is claimed. See the run log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
+          exit 1
