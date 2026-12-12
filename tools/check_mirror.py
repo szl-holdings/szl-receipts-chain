@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "SZLHOLDINGS/szl-receipts-chain"
-EXTRAS = {"WIRE.md", "WIRE_MANIFEST.json", "LICENSE", "SPACE_LOCK.json",
+EXTRAS = {"WIRE.md", "WIRE_MANIFEST.json", "LICENSE", "SECURITY.md", "SPACE_LOCK.json",
           "tools/check_mirror.py", ".github/workflows/source-parity.yml"}
 
 
