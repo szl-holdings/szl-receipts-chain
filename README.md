@@ -15,6 +15,10 @@ license: apache-2.0
 
 # The Receipts Chain — every claim, verifiable
 <!-- HOLO3D:v1 -->
+## Scope and data boundary
+
+The excerpt describes a public, tamper-evident receipt chain and a live interactive explorer. It does not state that the repository is non-clinical or define a patient-data or PHI boundary; those properties are UNKNOWN.
+
 ## SZL Holo-Stats 3D
 
 ![SZL Holo-Stats 3D](assets/holo_stats_3d.svg)
