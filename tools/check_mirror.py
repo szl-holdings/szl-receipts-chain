@@ -7,8 +7,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "SZLHOLDINGS/szl-receipts-chain"
-EXTRAS = {"WIRE.md", "WIRE_MANIFEST.json", "LICENSE", "SECURITY.md", "SPACE_LOCK.json",
-          "tools/check_mirror.py", ".github/workflows/source-parity.yml"}
+EXTRAS = {".github/workflows/source-parity.yml",
+          "CITATION.cff",
+          "LICENSE",
+          "SECURITY.md",
+          "SPACE_LOCK.json",
+          "WIRE.md",
+          "WIRE_MANIFEST.json",
+          "scripts/python_version_contract.py",
+          "scripts/repo_hygiene_check.py",
+          "scripts/test_python_version_contract.py",
+          "scripts/test_repo_hygiene_check.py",
+          "tools/check_mirror.py"}
 
 
 def git(*args):
