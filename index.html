@@ -63,6 +63,7 @@ a{color:var(--neon);text-decoration:none}
   <div class="card" style="margin-top:16px">
     <h2>Selected receipt</h2>
     <div id="selected" class="sub">click any node or stream row above</div>
+    <div id="verify" class="sub" aria-live="polite"></div>
     <pre id="receipt-json" style="display:none"></pre>
   </div>
 
@@ -186,6 +187,60 @@ function drawStats(){
     `<div class="kv" style="margin-top:6px"><b>sampled live</b><span>${RECEIPTS.length} of the chain</span></div>`;
 }
 
+const INDEX_FILTER = "https://datasets-server.huggingface.co/filter?dataset=SZLHOLDINGS/frontier-54-runs&config=receipts-index&split=train&length=1&where=";
+const HEX64 = /^[0-9a-f]{64}$/;
+let VERIFY_SEQ = 0;
+
+async function sha256Hex(buf){
+  const d = await crypto.subtle.digest("SHA-256", buf);
+  return Array.from(new Uint8Array(d)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Recompute the SHA-256 of the receipt file's exact bytes in this browser and
+// compare it with the file_sha256 published in the dataset's receipts-index.
+// This checks byte integrity against the published index only. It does not
+// verify the receipt's own internal hash field or any signature.
+async function verifyFile(path){
+  const seq = ++VERIFY_SEQ;
+  const out = document.getElementById("verify");
+  const say = (msg) => { if (seq === VERIFY_SEQ) out.textContent = msg; };
+  if (!(window.crypto && crypto.subtle)){
+    say("UNAVAILABLE: this browser has no Web Crypto (crypto.subtle). Nothing was verified.");
+    return;
+  }
+  say("VERIFYING: recomputing SHA-256 of the file bytes in your browser...");
+  let computed;
+  try {
+    const r = await fetch(BASE + "/" + path);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    computed = await sha256Hex(await r.arrayBuffer());
+  } catch(e){
+    say("UNAVAILABLE: the file bytes could not be fetched (" + e.message + "). Nothing was verified.");
+    return;
+  }
+  let row = null, indexError = null;
+  try {
+    const where = encodeURIComponent("\"path\"='" + path.replace(/'/g, "''") + "'");
+    const d = await j(INDEX_FILTER + where);
+    row = (d.rows && d.rows[0] && d.rows[0].row) || null;
+  } catch(e){ indexError = e.message; }
+  const scope = " Scope: byte integrity against the published receipts-index only; the receipt's own hash field and any signature are not verified here.";
+  if (indexError !== null){
+    say("COMPUTED sha256 " + computed + ". Index UNAVAILABLE (" + indexError + "), so nothing was compared." + scope);
+  } else if (!row){
+    say("COMPUTED sha256 " + computed + ". NOT_INDEXED: this path has no receipts-index row, so nothing was compared." + scope);
+  } else if (!HEX64.test(String(row.file_sha256 || "").toLowerCase())){
+    say("COMPUTED sha256 " + computed + ". NOT_COMPARED: the index row has no usable file_sha256." + scope);
+  } else if (String(row.file_sha256).toLowerCase() === computed){
+    say("MATCH: the SHA-256 recomputed in your browser equals the receipts-index file_sha256 " + computed + "." +
+        " Internal hash field " + (row.hash_field || "UNKNOWN") + ": rule " + (row.hash_rule || "UNKNOWN") +
+        ", status " + (row.hash_status || "UNKNOWN") + "." + scope);
+  } else {
+    say("MISMATCH: computed " + computed + " but the receipts-index says " + String(row.file_sha256).toLowerCase() +
+        ". Treat this receipt as unverified (the file may have changed after the index was built)." + scope);
+  }
+}
+
 function showReceipt(r){
   document.getElementById("selected").innerHTML =
     `<b style="color:var(--neon)">${r.path}</b>`;
@@ -193,6 +248,7 @@ function showReceipt(r){
   pre.style.display = "block";
   pre.textContent = JSON.stringify(r.data, null, 2);
   pre.scrollIntoView({behavior: "smooth", block: "nearest"});
+  verifyFile(r.path);
 }
 loadReceipts();
 setInterval(loadReceipts, 120000);
