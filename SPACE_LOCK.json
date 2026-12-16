@@ -4,8 +4,8 @@
  "revision": "1ca82744197e514114da948adec2c82f40b4c510",
  "files": {
   "Dockerfile": {
-   "bytes": 144,
-   "sha256": "0c994e688bcd07fcf875d54f00258a4d8afe4c902b801640abcb8654ea8c16c8"
+   "bytes": 137,
+   "sha256": "c2e6b192c531fa8daf0182a866a1574735cc8aa2550505f7c30465b60a74c0d1"
   },
   "README.md": {
    "bytes": 3327,
@@ -48,8 +48,12 @@
    "sha256": "cd31dd76de14d4450a928a0df4378a5c3c091146c548349e6d80a8c6a2681f0b"
   },
   "index.html": {
-   "bytes": 9880,
-   "sha256": "8c26e9fdc47047d947f422a71488ba1c5e6014851e9f9e7da9c558132ebd511a"
+   "bytes": 12886,
+   "sha256": "5b3a2aa50a255a33a7beea078a999c2dbf869698f4a99b3dc9d229ee91b529f1"
+  },
+  "server.py": {
+   "bytes": 2740,
+   "sha256": "845f2b9f1bf888c4e6c50eba6e18771f8dfae1942051a4fe89e98bc14f1fa879"
   },
   "style.css": {
    "bytes": 388,
