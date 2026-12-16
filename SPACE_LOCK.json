@@ -1,7 +1,7 @@
 {
  "source": "SZLHOLDINGS/szl-receipts-chain",
  "schema": "space-lock/v1",
- "revision": "1ca82744197e514114da948adec2c82f40b4c510",
+ "revision": "dc55010bc881c9c11b76dc7a2824b5ec6b85d384",
  "files": {
   "Dockerfile": {
    "bytes": 137,
