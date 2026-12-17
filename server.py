@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Static server for The Receipts Chain Space, with a process-liveness /healthz.
 
-Serves the single page (index.html) exactly as the previous
-"python -m http.server" did, and adds GET /healthz. /healthz reports process
+Serves the single page (index.html), its explicitly allowed local assets,
+and GET /healthz. /healthz reports process
 liveness and the SHA-256 of the page bytes this process serves. It does not
 probe the dataset or any upstream: data reachability is shown on the page
 itself (UNAVAILABLE when unreachable). Standard library only.
@@ -19,6 +19,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PAGE = (HERE / "index.html").read_bytes()
 PAGE_SHA256 = hashlib.sha256(PAGE).hexdigest()
+# Only the two packaged assets referenced by index.html are exposed.
+# Read at startup so an incomplete container cannot report liveness.
+ASSETS = {
+    "/szl-holo-v2.css": (
+        (HERE / "szl-holo-v2.css").read_bytes(), "text/css; charset=utf-8"
+    ),
+    "/szl-holo-v2.js": (
+        (HERE / "szl-holo-v2.js").read_bytes(), "text/javascript; charset=utf-8"
+    ),
+}
 STARTED = time.time()
 
 
@@ -56,6 +66,9 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?", 1)[0]
         if path in ("/", "/index.html"):
             self._send(200, PAGE, "text/html; charset=utf-8", head)
+        elif path in ASSETS:
+            body, ctype = ASSETS[path]
+            self._send(200, body, ctype, head)
         elif path == "/healthz":
             body = json.dumps(health_document()).encode()
             self._send(200, body, "application/json", head)
