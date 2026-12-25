@@ -1,0 +1,64 @@
+{
+  "lap": "WEBCTO-LAP219",
+  "title": "green-light production drain from the web seat: 5 merged merge-if-green, ruleset-blocked cohort mapped, no bandaids",
+  "seat": "vibe-web-cto (WEB APP seat — no device/box/ollama rails this turn, disclosed; GitHub + HF cloud connectors only)",
+  "recorded_utc": "2026-12-25T20:55:00Z",
+  "directive_verbatim": "DESKTIOP CIMMNANDER IN AND GET THIS ALL OPERAOTNL NO GAPS OR BANDAIDS FULLY PROUDCIONT YOUR GREEN LIUGHT HANDLE IT ALL",
+  "classification": "owner GREEN LIGHT adjudicated as merge-if-green per the CTO-PRDRAIN-20261211 + OPS58 precedents (same green-light language family); fail-closed on everything not green",
+  "publish_note": "web-seat HF credential is READ-ONLY on wave-logs (direct commit Forbidden, PR branch Authorization error) — durable receipt committed to szl-holdings/szl-receipts-chain on main with GitHub readback EXACT; wave-logs mirror OWED to the next device-rail lap",
+  "scope": "167 open PRs across 48 repos scanned; 141 non-draft; mergeable_state checked on ~100; merge criterion = GitHub mergeable_state clean, squash with expectedHeadSha pinned on every merge",
+  "merged": [
+    {
+      "repo": "gate-replay",
+      "pr": 2,
+      "squash": "5e5ceb2dfe584775ad9dc3bdd784cfb2c1dc9f02",
+      "title": "lap290: serve_readiness oracle and receipt_replay"
+    },
+    {
+      "repo": "szl-lineage-ledger",
+      "pr": 6,
+      "squash": "0b87e7f4a531ab50cc8771efb064f012b4a81ab8",
+      "title": "supersede: typed 401-entry inventory"
+    },
+    {
+      "repo": "dojo-living-anatomy",
+      "pr": 4,
+      "squash": "e0e83c5d91856d8d7570ce09c57b140e5814be1c",
+      "title": "Fix front-end honesty defects (YACHAY SNAPSHOT)"
+    },
+    {
+      "repo": "dojo-living-anatomy",
+      "pr": 3,
+      "squash": "46fea8c0a3a40bed3dac30b92739ffdafe681292",
+      "title": "Bump cryptography 43.0.0 -> 50.0.0"
+    },
+    {
+      "repo": "frontier-compass",
+      "pr": 17,
+      "squash": "6008a72cd7946072f32337efb7fbf423a486d68d",
+      "title": "Restore nightly observer workflow contract"
+    }
+  ],
+  "skipped_fail_closed": {
+    "propose_only_markers": "willay#1, willay#2, szl-abstention-frontier#38 and all [PROPOSE-ONLY]/[DO NOT MERGE]/[HOLD] titled PRs — an author's explicit do-not-merge marker outranks a generic green light",
+    "ruleset_blocked": "~60 green-check PRs (ALL 37 a11oy, ALL 12 platform, szl-asset-registry, szl-real-estate, aifor-science-protocol, szlholdings.com, szl-khipu, ayllu, lyte-services, szl-atelier, quant-curve, vertical-services, szl-billing, szl-evidence-mandate, szl-router#218, immune#268) are mergeable_state=blocked by the MERGE-QUEUE RULESET — checks verified GREEN on samples (CodeQL/grype/Trivy/TruffleHog/docs success); the queue requires the owner 'Add to merge queue' action per the LAP136X blocker map — THE SINGLE BIGGEST PRODUCTION GAP, owner-side one-click cohort",
+    "red_checks_unstable": "pentagi#48, khipu-proof-loom#5, szl-gov#59, lyte-lattice#129/#127/#123, .github#1181/#1177/#1175/#1125, szl-forge all 11 checked, szl-brand#226, szl-block-kv#73, szl-mesh#173, governance-as-code#64, the-grid#51, szl-receipts-chain#12 — failing non-required checks, skipped fail-closed per OPS55 doctrine",
+    "dirty_conflicts": "szl-substrate#65, szl-gpu-bridge#422/#418/#415, killinchu#695/#685, .github#1176/#1172/#1154/#1135/#1131, a11oy#4443 — need rebase",
+    "behind": "szl-org-health#508, szl-command-lab#141, killinchu#696, szl-router#219/#216, lutar-lean#437, szl-estate-os#164, david-leads#226, a11oy-net#385 — branch update owed",
+    "drafts": "~26 drafts including szl-asset-registry#62, .github#1183, szl-research-council#5, a11oy#4733/#4725/#4722/#4721"
+  },
+  "discipline": "no force, no ruleset bypass, no propose-only violations, expectedHeadSha pinned on all 5 merges, zero-stomp, no spend, secrets never printed",
+  "markers": [
+    "WEBCTO_LAP219_CLOSED",
+    "GREEN_LIGHT_MERGE_IF_GREEN_5_MERGED",
+    "MERGE_QUEUE_RULESET_OWNER_COHORT_MAPPED",
+    "PROPOSE_ONLY_MARKERS_RESPECTED",
+    "RED_DIRTY_BEHIND_SKIPPED_FAIL_CLOSED",
+    "RECEIPT_ON_GITHUB_READBACK_EXACT",
+    "WL_MIRROR_OWED_DEVICE_RAIL",
+    "ZERO_STOMP",
+    "NO_FORCE",
+    "NO_SPEND",
+    "NO_MANUFACTURED_GREEN"
+  ]
+}
