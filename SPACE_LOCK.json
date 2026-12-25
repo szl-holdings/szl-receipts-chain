@@ -7,6 +7,10 @@
    "bytes": 137,
    "sha256": "c2e6b192c531fa8daf0182a866a1574735cc8aa2550505f7c30465b60a74c0d1"
   },
+  "LICENSE": {
+   "bytes": 11346,
+   "sha256": "145a78cf10c6cfd87e99b94dd7ede2839a9103ba2293e287ed5fdc1674f81ac6"
+  },
   "README.md": {
    "bytes": 3327,
    "sha256": "6ef92512c5d72c881b03ccc882926b07dfd70f9de0c1f9437bdcb718a142952d"
