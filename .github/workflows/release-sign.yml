@@ -12,7 +12,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verified-source-and-image:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/source-parity.yml
   release:
+    needs: verified-source-and-image
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
