@@ -4,6 +4,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shlex
+import subprocess
 import threading
 import unittest
 from http.server import ThreadingHTTPServer
@@ -69,6 +70,12 @@ class RuntimeContract(unittest.TestCase):
             with self.subTest(path=path):
                 status, _, _ = self.request("GET", path)
                 self.assertEqual(status, 404)
+
+    def test_receipt_index_client(self):
+        subprocess.run(
+            ["node", "--test", str(ROOT / ".github/tests/receipt_index.test.mjs")],
+            cwd=ROOT, timeout=30, check=True,
+        )
 
     def test_container_copies_runtime_inputs(self):
         sources = set()
