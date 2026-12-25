@@ -9,7 +9,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = "SZLHOLDINGS/szl-receipts-chain"
 EXTRAS = {".github/workflows/source-parity.yml",
           "CITATION.cff",
-          "LICENSE",
           "SECURITY.md",
           "SPACE_LOCK.json",
           "WIRE.md",
@@ -20,12 +19,19 @@ EXTRAS = {".github/workflows/source-parity.yml",
           "scripts/test_repo_hygiene_check.py",
           "tools/check_mirror.py"}
 
+# GitHub-only audit evidence retains its published URL and recorded bytes.
+GITHUB_RECEIPT = "webcto/2026-12-25/lap219-pr-drain-receipt.json"
+GITHUB_RECEIPT_SHA256 = "edf8891d2ae1a79892d53b2db0faa0658dada28167f6ad0cbc66338eefd09c2f"
+
 
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], timeout=30)
 
 
 def snapshot():
+    receipt = git("show", "HEAD:" + GITHUB_RECEIPT)
+    if hashlib.sha256(receipt).hexdigest() != GITHUB_RECEIPT_SHA256:
+        raise ValueError("GitHub audit receipt digest mismatch: " + GITHUB_RECEIPT)
     files = {}
     for item in git("ls-tree", "-rz", "HEAD").split(b"\0"):
         if not item:
@@ -35,7 +41,7 @@ def snapshot():
         path = raw.decode("utf-8")
         if mode not in {"100644", "100755"} or kind != "blob":
             raise ValueError("unexpected entry: " + path)
-        if path not in EXTRAS and not path.startswith(".github/"):
+        if path != GITHUB_RECEIPT and path not in EXTRAS and not path.startswith(".github/"):
             files[path] = git("cat-file", "blob", oid)
     return files
 
