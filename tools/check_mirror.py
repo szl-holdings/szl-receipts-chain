@@ -20,8 +20,12 @@ EXTRAS = {".github/workflows/source-parity.yml",
           "tools/check_mirror.py"}
 
 # GitHub-only audit evidence retains its published URL and recorded bytes.
-GITHUB_RECEIPT = "webcto/2026-12-25/lap219-pr-drain-receipt.json"
-GITHUB_RECEIPT_SHA256 = "edf8891d2ae1a79892d53b2db0faa0658dada28167f6ad0cbc66338eefd09c2f"
+GITHUB_RECEIPTS = {
+    "webcto/2026-12-25/lap219-pr-drain-receipt.json":
+        "edf8891d2ae1a79892d53b2db0faa0658dada28167f6ad0cbc66338eefd09c2f",
+    "webcto/2026-12-25/lap220-leader-study-receipt.json":
+        "0c36cd7cfb9d96d8e56d5b439cb417a2862e7d289a2bd03815da90ff5b578bc5",
+}
 
 
 def git(*args):
@@ -29,10 +33,8 @@ def git(*args):
 
 
 def snapshot():
-    receipt = git("show", "HEAD:" + GITHUB_RECEIPT)
-    if hashlib.sha256(receipt).hexdigest() != GITHUB_RECEIPT_SHA256:
-        raise ValueError("GitHub audit receipt digest mismatch: " + GITHUB_RECEIPT)
     files = {}
+    pending = set(GITHUB_RECEIPTS)
     for item in git("ls-tree", "-rz", "HEAD").split(b"\0"):
         if not item:
             continue
@@ -41,8 +43,15 @@ def snapshot():
         path = raw.decode("utf-8")
         if mode not in {"100644", "100755"} or kind != "blob":
             raise ValueError("unexpected entry: " + path)
-        if path != GITHUB_RECEIPT and path not in EXTRAS and not path.startswith(".github/"):
+        if path in GITHUB_RECEIPTS:
+            data = git("cat-file", "blob", oid)
+            if hashlib.sha256(data).hexdigest() != GITHUB_RECEIPTS[path]:
+                raise ValueError("GitHub audit receipt digest mismatch: " + path)
+            pending.remove(path)
+        elif path not in EXTRAS and not path.startswith(".github/"):
             files[path] = git("cat-file", "blob", oid)
+    if pending:
+        raise ValueError("missing GitHub audit receipts: " + ", ".join(sorted(pending)))
     return files
 
 
