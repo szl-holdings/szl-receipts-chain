@@ -25,6 +25,8 @@ GITHUB_RECEIPTS = {
         "edf8891d2ae1a79892d53b2db0faa0658dada28167f6ad0cbc66338eefd09c2f",
     "webcto/2026-12-25/lap220-leader-study-receipt.json":
         "0c36cd7cfb9d96d8e56d5b439cb417a2862e7d289a2bd03815da90ff5b578bc5",
+    "webcto/2026-12-26/lap221-production-followthrough-receipt.json":
+        "668586685badcd4a539568b28bffcf007f670eb72f9cb52373d16e744717d716",
 }
 
 
