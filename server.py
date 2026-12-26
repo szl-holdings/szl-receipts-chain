@@ -12,6 +12,10 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import signal
+import socket
+import sys
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -85,9 +89,60 @@ class Handler(BaseHTTPRequestHandler):
         return
 
 
+class ReceiptServer(ThreadingHTTPServer):
+    # server_close joins each worker after its request socket has finished.
+    daemon_threads = False
+
+    def __init__(self, address):
+        self.active = set()
+        self.changed = threading.Condition()
+        super().__init__(address, Handler)
+        self.timeout = 0.1
+
+    def process_request(self, request, client_address):
+        with self.changed:
+            self.active.add(request)
+        super().process_request(request, client_address)
+
+    def shutdown_request(self, request):
+        try:
+            super().shutdown_request(request)
+        finally:
+            with self.changed:
+                self.active.discard(request)
+                self.changed.notify_all()
+
+    def handle_error(self, request, client_address):
+        # A socket interrupted at the drain deadline cannot receive a response.
+        if self.socket.fileno() == -1 and isinstance(sys.exception(), (BrokenPipeError, ConnectionResetError)):
+            return
+        super().handle_error(request, client_address)
+
+    def server_close(self):
+        self.socket.close()
+        with self.changed:
+            self.changed.wait_for(lambda: not self.active, timeout=4)
+            # A partial header or a blocked write cannot extend the drain.
+            for request in self.active:
+                try:
+                    request.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass  # The worker has already closed the socket.
+        super().server_close()
+
+
 def main() -> None:
-    port = int(os.environ.get("PORT", "7860"))
-    ThreadingHTTPServer(("0.0.0.0", port), Handler).serve_forever()
+    stopping = False
+
+    def request_stop(signum, frame):
+        nonlocal stopping
+        stopping = True
+
+    signal.signal(signal.SIGTERM, request_stop)
+    signal.signal(signal.SIGINT, request_stop)
+    with ReceiptServer(("0.0.0.0", int(os.environ.get("PORT", "7860")))) as server:
+        while not stopping:
+            server.handle_request()
 
 
 if __name__ == "__main__":

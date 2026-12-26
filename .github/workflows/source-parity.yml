@@ -34,3 +34,4 @@ jobs:
           trap 'docker rm --force "$container" >/dev/null' EXIT
           address=$(docker port "$container" 7860/tcp)
           python3 -I -B .github/tests/check_packaged_http.py "${address##*:}"
+          python3 -I -B .github/tests/check_packaged_shutdown.py "$image"
