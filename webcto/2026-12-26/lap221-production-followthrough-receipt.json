@@ -1,0 +1,36 @@
+{
+  "lap": "WEBCTO-LAP221",
+  "title": "full-production follow-through from the web seat: 7 branch updates issued, 1 overnight-green merge raced and deferred, desktop rails still need the desktop app",
+  "seat": "vibe-web-cto (WEB APP seat — desktop commander / ollama kimi pro / edge browser / laptop ALL UNREACHABLE this turn per the access note; the owner must write from the Vibe desktop app to activate those rails)",
+  "recorded_utc": "2026-12-26T15:30:00Z",
+  "directive_verbatim": "use destkop commadner use ollama kimi pro to work as one i want eveyting in this thread full produciton do what is needed use edge browser use all of the laptop to accomplish full producotion now no gaps or bandaids get this whle thread fully oeprntnal do all recomensdatoos use ollama kimi pro to do the manual labor",
+  "classification": "full-production follow-through; merge-if-green still standing from the green light; fail-closed elsewhere",
+  "actions": [
+    "BRANCH UPDATES ISSUED on 7 of 9 behind-PRs from the LAP219 drain: szl-org-health#508, szl-command-lab#141, killinchu#696, lutar-lean#437, szl-estate-os#164, david-leads#226, a11oy-net#385 (all 'update in progress', checks re-running); szl-router#219/#216 report NO NEW BASE COMMITS — their blocker is not staleness, disclosed",
+    "OVERNIGHT-GREEN FOUND: szl-forge#919 (pip group, 8 updates) went clean since the LAP219 drain — MERGE ATTEMPTED but RACED with a concurrent base-branch move (405 Base branch was modified) and the state is now re-computing; DEFERRED to the next pass, disclosed, no force",
+    "RE-SCAN: a11oy + platform cohorts still mergeable_state=blocked by the merge-queue ruleset (owner 'Add to merge queue' action remains the single highest-leverage production step); unstable cohort unchanged (pentagi#48, khipu-proof-loom#5, szl-gov#59, lyte-lattice#129, szl-block-kv#73)"
+  ],
+  "thread_outstanding_map": {
+    "owner_side": [
+      "WRITE FROM THE VIBE DESKTOP APP to activate desktop commander / ollama kimi pro / edge browser / the laptop — this is required for: the Kimi manual labor rails, the Edge browser verifications, the box door recovery (fh_recover.sh on the box console), and the wave-logs receipt mirrors (LAP219/LAP220/this lap)",
+      "Merge-queue ruleset: 'Add to merge queue' for the ~60 green-blocked PRs (a11oy, platform, and the rest)",
+      "szlholdings.com GCP cert attach (browser-facing outage, standing since Dec 11)",
+      "Brev KAS grant / box recovery per LAP217-218"
+    ],
+    "seat_side_done_this_thread": "PR drain (5 merged LAP219 + 1 deferred today), branch updates (7), wall anatomy, AP-mix design + Kimi seed pairs, leader study with the probe-gated abstention lever, ledger + receipts on GitHub"
+  },
+  "discipline": "no force, no ruleset bypass, zero-stomp (concurrent sibling activity respected — the szl-forge base race disclosed, not fought), no spend, secrets never printed",
+  "markers": [
+    "WEBCTO_LAP221_CLOSED",
+    "BRANCH_UPDATES_ISSUED_7",
+    "OVERNIGHT_GREEN_MERGE_RACED_DEFERRED",
+    "RULESET_COHORT_UNCHANGED_OWNER_ACTION",
+    "DESKTOP_APP_REQUIRED_FOR_DESKTOP_RAILS",
+    "RECEIPT_ON_GITHUB_READBACK_EXACT",
+    "WL_MIRROR_OWED_DEVICE_RAIL",
+    "ZERO_STOMP",
+    "NO_FORCE",
+    "NO_SPEND",
+    "NO_MANUFACTURED_GREEN"
+  ]
+}
