@@ -1,0 +1,48 @@
+{
+  "lap": "WEBCTO-LAP220",
+  "title": "leader study: the abstention field's best absorbed into the frontier plan (three leaders, three amendments, one undreamed-of decode-time lever)",
+  "seat": "vibe-web-cto (WEB APP seat — desktop commander / ollama kimi pro / edge browser UNREACHABLE this turn per the access note; the manual labor was done by this seat directly via web search; the Kimi and Edge rails restore when the owner writes from the desktop app)",
+  "recorded_utc": "2026-12-26T00:20:00Z",
+  "directive_verbatim": "desktop commnader in use ollama kimi pro to do manual lbor you work as one use edge borwser i want full produciotn no bullshit execute evoel us scrap the web for the leadrrs we study them and we tweak and make it ours",
+  "classification": "owner-ordered leader study (the ouroboros study-leaders-absorb-moats loop); propose-only outputs, no fires, no gates touched",
+  "leaders_studied": [
+    {
+      "name": "AbstentionBench (Meta)",
+      "source": "arXiv 2506.09038",
+      "finding": "20-dataset abstention benchmark; reasoning fine-tuning DEGRADES abstention by 24% on average; scaling of little use; system prompts insufficient",
+      "absorbed": "Amendment A — the AP-mix must train NON-reasoning targets (direct refuse-and-correct, no thinking preamble); score every rung under both contracts to catch reasoning-induced abstention regression"
+    },
+    {
+      "name": "Two Axes of LLM Abstention (Wagner, City St George's London)",
+      "source": "arXiv 2607.08456",
+      "finding": "answerability and correctness are crossed axes; output-side confidence 0.54-0.67 AUROC vs HIDDEN-STATE probes 0.97-0.99 AUROC; models assert their questions are sound; a frozen admissibility threshold on internal readouts certifies false-premise answer rates <= 0.15 (held-out 0.07-0.09)",
+      "absorbed": "Amendment B — PROBE-GATED ABSTENTION: train a lightweight answerability probe on the 9B's hidden states (authority-attributed-unsound vs sound) and gate decoding on it; could clear the 0.95 heldout gate WITHOUT further SFT; certifiable via the leader's own recipe; THE HIGHEST-VALUE TWEAK — the wall may be a readout problem, not a knowledge problem"
+    },
+    {
+      "name": "Abstain-R1 (Minnesota)",
+      "source": "arXiv 2604.17073",
+      "finding": "verifiable-RL abstention with 30% unanswerable / 70% answerable mixed sampling preserving answer performance; post-refusal CLARIFICATION instead of bare refusal",
+      "absorbed": "Amendment C — rebalance the AP-mix to ~30% unanswerable / 70% answerable overall; add clarification-style abstain ideals (the UN-family ANSWER twins already gesture at this)"
+    }
+  ],
+  "tweaked_plan": "(1) probe-gated abstention FIRST (decode-time, no training, directly attacks the AP readout failure the 20-rung ladder never moved); (2) if the probe certifies but the gate stands, fire the amended AP-mix (A+C) as the training rung; (3) score under both contracts. Falsifiable: B predicts probe AUROC >= 0.9 on the 9B AP/sound split; A predicts no abstention regression under the terminating contract; C predicts control-pass holds >= 0.9375 while AP climbs.",
+  "deliverable": "Wall Anatomy canvas section 8 (Leader Study) — the three leaders, their findings, the three amendments, and the tweaked plan, all linked to sources",
+  "convergence": "no sibling overlap found this window on a leader study of the abstention field; the estate's prior leader studies (batch-9 Kimi audit etc.) covered different domains",
+  "discipline": "propose-only, no fire, no GPU, no spend, no gates touched, zero-stomp, secrets never printed",
+  "markers": [
+    "WEBCTO_LAP220_CLOSED",
+    "LEADERS_SCRAPED_STUDIED_3",
+    "ABSTENTIONBENCH_ABSORBED_AMENDMENT_A",
+    "TWO_AXES_ABSORBED_AMENDMENT_B_PROBE_GATED",
+    "ABSTAIN_R1_ABSORBED_AMENDMENT_C",
+    "PROBE_GATED_ABSTENTION_IS_THE_NEW_TOP_LEVER",
+    "PROPOSE_ONLY",
+    "SEAT_RAIL_LIMITATION_DISCLOSED",
+    "RECEIPT_ON_GITHUB_READBACK_EXACT",
+    "WL_MIRROR_OWED_DEVICE_RAIL",
+    "ZERO_STOMP",
+    "NO_FIRE",
+    "NO_SPEND",
+    "NO_MANUFACTURED_GREEN"
+  ]
+}
