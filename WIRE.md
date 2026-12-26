@@ -1,6 +1,6 @@
 # Space mirror: szl-receipts-chain
 
-[Hugging Face snapshot](https://huggingface.co/spaces/SZLHOLDINGS/szl-receipts-chain/tree/dc55010bc881c9c11b76dc7a2824b5ec6b85d384) · [file digests](SPACE_LOCK.json)
+[Hugging Face snapshot](https://huggingface.co/spaces/SZLHOLDINGS/szl-receipts-chain/tree/2fe345996171d632f313d8cab11876dbb57ebbbc) · [file digests](SPACE_LOCK.json)
 
 This backing repository mirrors the Space at the linked revision. It does not publish to Hugging Face. The lock covers all files from that snapshot except the provider's LFS attributes. The lock includes the license shared by both repositories. GitHub maintains its own tools, workflows, lock, wire records and the [LAP219 audit receipt](webcto/2026-12-25/lap219-pr-drain-receipt.json) and [LAP220 study receipt](webcto/2026-12-25/lap220-leader-study-receipt.json). The verifier requires both exact paths and digests separately. Additional files under `webcto/` still fail mirror verification unless reviewed and pinned.
 
