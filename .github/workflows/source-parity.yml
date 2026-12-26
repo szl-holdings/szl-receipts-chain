@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 permissions:
   contents: read
 jobs:
@@ -13,5 +14,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Exercise source HTTP and receipt-client contracts
+        run: python3 -I -B .github/tests/test_runtime_contract.py
       - name: Verify the pinned Space mirror and parse Python and JSON
         run: python3 -I -B tools/check_mirror.py
+  packaged-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and exercise the Space image
+        shell: bash
+        run: |
+          set -euo pipefail
+          image=$(docker build --quiet .)
+          container=$(docker run --detach --publish 127.0.0.1::7860 "$image")
+          trap 'docker rm --force "$container" >/dev/null' EXIT
+          address=$(docker port "$container" 7860/tcp)
+          python3 -I -B .github/tests/check_packaged_http.py "${address##*:}"
+          python3 -I -B .github/tests/check_packaged_shutdown.py "$image"

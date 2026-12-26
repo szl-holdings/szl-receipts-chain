@@ -1,11 +1,11 @@
 {
  "source": "SZLHOLDINGS/szl-receipts-chain",
  "schema": "space-lock/v1",
- "revision": "dc55010bc881c9c11b76dc7a2824b5ec6b85d384",
+ "revision": "2fe345996171d632f313d8cab11876dbb57ebbbc",
  "files": {
   "Dockerfile": {
-   "bytes": 137,
-   "sha256": "c2e6b192c531fa8daf0182a866a1574735cc8aa2550505f7c30465b60a74c0d1"
+   "bytes": 138,
+   "sha256": "220a6e54238bcde16f26312efe0ed783605090cfa22fabc4d792c422975a769c"
   },
   "LICENSE": {
    "bytes": 11346,
@@ -52,12 +52,12 @@
    "sha256": "cd31dd76de14d4450a928a0df4378a5c3c091146c548349e6d80a8c6a2681f0b"
   },
   "index.html": {
-   "bytes": 12886,
-   "sha256": "5b3a2aa50a255a33a7beea078a999c2dbf869698f4a99b3dc9d229ee91b529f1"
+   "bytes": 14376,
+   "sha256": "a0219bf32eb4cb37f82f1824a8879930dadda5091284f853642ad9d15773e00d"
   },
   "server.py": {
-   "bytes": 2740,
-   "sha256": "845f2b9f1bf888c4e6c50eba6e18771f8dfae1942051a4fe89e98bc14f1fa879"
+   "bytes": 5036,
+   "sha256": "aecc7a413b81187a548a53d98dae39b427544164e7c0bf725d5788504de2664f"
   },
   "style.css": {
    "bytes": 388,
