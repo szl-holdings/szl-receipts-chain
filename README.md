@@ -61,7 +61,7 @@ live from the public dataset. Click any node to read it.
 
 A receipt-bearing dataset of the [SZL Holdings](https://huggingface.co/SZLHOLDINGS) estate: every artifact family carries its dated audit and source links.
 
-- **Repo:** [SZLHOLDINGS/szl-receipts-chain](https://huggingface.co/spaces/SZLHOLDINGS/szl-receipts-chain)
+- **Repo:** [SZLHOLDINGS/szl-receipts-chain](https://huggingface.co/SZLHOLDINGS/szl-receipts-chain)
 - **Canonical source:** https://github.com/szl-holdings (org)
 
 <p><img src="assets/szl-card/mesh-receipts.svg" alt="Receipt families" width="720" /></p>
